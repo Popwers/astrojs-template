@@ -31,3 +31,6 @@ export const ACTION_BODY_SIZE_LIMIT = Math.ceil(MAX_FILE_SIZE * 1.1);
  * @description Refresh interval for the user data when the user is logged in
  */
 export const REFRESH_INTERVAL = 15 * 60 * 1000; // 15 minutes in milliseconds
+
+/** How long after the page loads the cookie banner waits before it slides in, when no choice is stored. */
+export const COOKIE_BANNER_DELAY_MS = 4000;

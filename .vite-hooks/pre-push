@@ -9,7 +9,8 @@ SKIP_PATHS='(\.md$|^docs/|^LICENSE$)'
 E2E_PATHS='^(src/|public/|tests/e2e/|e2e\.config\.ts$|astro\.config\.mjs$|vite\.config\.ts$|tsconfig\.json$|pwa-assets\.config\.ts$|sentry\.[^/]*\.js$|start\.mjs$|package\.json$|bun\.lock$)'
 
 verify() { make verify; }
-e2e() { vp run test:e2e:ci; }
+# `make verify` just built dist from this same tree, so the suite serves it instead of building again.
+e2e() { E2E_PREBUILT=1 vp run test:e2e:ci; }
 
 remote="$1"
 changed=$(mktemp)

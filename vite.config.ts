@@ -300,6 +300,7 @@ export default defineConfig({
 		exclude: [...configDefaults.exclude, 'tests/e2e/**'],
 		// Reuse workers across files. tests/support/setup.ts resets timers, mocks, stubs and modules after each file.
 		isolate: false,
+		maxWorkers: 4,
 		setupFiles: ['./tests/support/setup.ts'],
 		env: {
 			COOKIE_SIGNING_SECRET: 'test-cookie-signing-secret',
