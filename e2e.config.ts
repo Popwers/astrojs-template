@@ -53,6 +53,9 @@ export default {
 			},
 		},
 	],
+	// Files run whole, one per worker, longest first: the longest file bounds the run and the rest fit on two
+	// more workers, so the default (half the cores) only adds Chromium processes. Raise it when the suite grows.
+	workers: 3,
 	trace: 'retain-on-failure',
 	credentials: {
 		reader: { username: READER.user.email, password: READER.password },

@@ -124,6 +124,7 @@
 </style>
 
 <script>
+	import { COOKIE_BANNER_DELAY_MS } from '@data/userOptions';
 	import { hasStoredConsent, updateConsent } from '@stores/consentStore';
 
 	const init = () => {
@@ -168,7 +169,7 @@
 		if (!hasStoredConsent()) {
 			setTimeout(() => {
 				banner.classList.add('is-visible');
-			}, 4000);
+			}, COOKIE_BANNER_DELAY_MS);
 		}
 	};
 

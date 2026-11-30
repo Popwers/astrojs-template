@@ -31,8 +31,14 @@ bun tests/e2e/strapi-stub.ts &
 pids+=("$!")
 # Any HTTP answer (even 401) proves the stub listens.
 await_answer "http://localhost:${STRAPI_STUB_PORT}/api/users/me" "Strapi stub"
-vp run build
-bun ./start.mjs &
+if [ "${E2E_PREBUILT:-}" = 1 ]; then
+	# The pre-push hook builds once in `make verify`; serving that build keeps a second one off the gate.
+	test -f dist/server/entry.mjs || { echo "E2E_PREBUILT=1 but dist has no build" >&2; exit 1; }
+else
+	vp run build
+fi
+# The preload answers Turnstile's siteverify in-process, so the suite needs no network.
+bun --preload ./tests/e2e/siteverify-stub.ts ./start.mjs &
 pids+=("$!")
 await_answer "http://localhost:$PORT/login" "Server on port $PORT"
 # Exit as soon as any child dies (portable: macOS ships bash 3.2, which lacks `wait -n`).

@@ -3,6 +3,8 @@ import type { Browser } from '@e2e-dev/web';
 import { credentials, expect } from 'e2e';
 import type { App, Screen } from 'e2e';
 
+import { TURNSTILE_API_URL, TURNSTILE_STAND_IN_SCRIPT } from './turnstile';
+
 /** A `credentials` entry in `e2e.config.ts`: a Strapi user the stub knows. */
 type Account = 'editor' | 'reader';
 
@@ -22,6 +24,14 @@ const test = base
 	.extend<{ allowedPageErrors: RegExp[] }>({
 		allowedPageErrors: async (_fixtures, use) => {
 			await use([PLACEHOLDER_MENU_PREFETCH]);
+		},
+	})
+	.extend<{ turnstileStandIn: undefined }>({
+		turnstileStandIn: async ({ browser }, use) => {
+			await browser.route(TURNSTILE_API_URL, async (route) => {
+				await route.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STAND_IN_SCRIPT });
+			});
+			await use(undefined);
 		},
 	})
 	.extend<{ pageErrorGuard: undefined }>({
