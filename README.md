@@ -22,6 +22,7 @@ make dev               # Astro dev server at localhost:4321
 | `TURNSTILE_SITE_KEY` | Yes | none | Public key of the Cloudflare Turnstile widget. Read at runtime, so one image serves every environment. Prerendered pages make the build check every secret, so a build needs a value too, as for `COOKIE_SIGNING_SECRET`. `make verify` passes the test keys. |
 | `TURNSTILE_SECRET_KEY` | Yes | none | Secret key of the same widget. The server checks every form token with it. |
 | `TRUST_PROXY` | No | none (`cloudflare` in the Docker image) | `cloudflare` to rate-limit on `CF-Connecting-IP`. `1` or `forwarded` to use `X-Forwarded-For`. `none` or unset uses the socket address and ignores spoofable forwarded headers: behind a proxy, every visitor then shares one login bucket. |
+| `PUBLIC_SENTRY_DSN` | No | none | Sentry DSN, read at build time and inlined in the client and server bundles. Empty keeps Sentry off. |
 | `SENTRY_AUTH_TOKEN` | No | none | Build-time token for Sentry source-map upload. Pass it as a BuildKit secret, never as an image ARG or ENV. |
 | `SENTRY_RELEASE` | No | none | Deployed git SHA, so errors map to the commit that introduced them. |
 | `SENTRY_TRACES_SAMPLE_RATE` | No | `0.1` | Share of traces sent to Sentry, 0 to 1, read at build time for both SDKs. An empty or out-of-range value falls back to `0.1`. Keep it at or below `0.1`: the Sentry quota is shared by the whole organisation. |
@@ -59,12 +60,19 @@ When you start a real project from this template:
 │   ├── styles/             # Tailwind + globals
 │   ├── pwa.ts              # Service worker registration
 │   └── sw.ts               # Service worker (workbox, injectManifest)
+├── server/                 # Production HTTP server (security headers, precompressed files, SIGTERM drain)
+├── scripts/                # check-test-portability.sh (run by `make verify`)
+├── docs/                   # Error handling notes
+├── tools/oxlint/           # Vendored lint plugins (anti-slop, no-comments)
+├── .vite-hooks/            # Git hooks (pre-commit, pre-push)
+├── .github/workflows/      # versionning.yml (semantic-release)
 ├── tests/                  # Vitest suite (`vp test`), e2e golden paths in tests/e2e
 ├── e2e.config.ts           # e2e runner config (`vp run test:e2e`)
 ├── Makefile                # install, hooks, dev, check, test, verify, build
 ├── astro.config.mjs
 ├── vite.config.ts          # Vite+ (`vp`) config. Lint, fmt, typecheck.
 ├── pwa-assets.config.ts    # PWA asset generation preset
+├── start.mjs               # Production entry (`bun ./start.mjs`)
 ├── tsconfig.json
 └── Dockerfile              # Production multi-stage build (bun)
 ```
@@ -120,7 +128,7 @@ Keep the page server-rendered (the default). A prerendered page would carry the 
 
 Local development and tests use Cloudflare's test keys, pre-filled in `.env.example`. The site key `1x00000000000000000000AA` with the secret `1x0000000000000000000000000000000AA` always passes. The site key `2x00000000000000000000AB` always blocks, the site key `3x00000000000000000000FF` always asks for a click (the widget then shows), and the secret `2x0000000000000000000000000000000AA` always fails.
 
-This template sets no Content Security Policy. If you add one, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
+The production server sets a Content Security Policy on every response (`server/securityHeaders.ts`). It already allows `https://challenges.cloudflare.com`. Edit it there when you add origins.
 
 ## Checks
 
@@ -132,7 +140,7 @@ There is no CI workflow. Checks run on your machine in the `pre-push` Git hook (
 
 - **Façade**: Vite+ (`vp` / `vpx`). Type `vp` in this repo. Do not type `npm i` / `npx` / `bun add`.
 - **Package manager**: bun (`bun.lock`)
-- **Quality**: Oxlint + Oxfmt + tsgo via `vp check`. Vendored [anti-slop](https://github.com/dmmulroy/anti-slop). Tailwind also uses `@shadcn/lint` and npm `cn`.
+- **Quality**: Oxlint + Oxfmt + tsgo via `vp check`. Vendored [anti-slop](https://github.com/dmmulroy/anti-slop). Tailwind also uses `@shadcn/lint` and npm `cn`. Comments are linted by the vendored `tools/oxlint/no-comments` (English only, no commented-out code, no caller lists, suppressions name a reason).
 - **Git hooks**: `.vite-hooks/` (`make install` or `vp config`)
 - **State**: React `useState` per island (Zustand v5 only for state shared between islands)
 - **API**: Strapi (`STRAPI_URL` / `STRAPI_TOKEN`)
@@ -162,7 +170,7 @@ Pensé pour un visiteur loin du serveur (La Réunion → Hetzner, 300 à 500 ms 
 
 Multi-stage Docker build (Alpine + Bun):
 
-- `base` → `deps` (prod-only via `bun install --no-dev`) → `build` → `runtime`
+- `base` → `deps` (prod-only via `bun install --production`) → `build` → `runtime`
 - BuildKit cache mount on `~/.bun/install/cache`
 - The build RUN sets build-only placeholders for the required `astro:env` secrets (prerendering loads them); real values come at runtime
 - `HEALTHCHECK` baked in: `GET /api/health` returns 200
