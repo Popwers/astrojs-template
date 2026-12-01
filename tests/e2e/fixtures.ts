@@ -22,7 +22,8 @@ const PLACEHOLDER_MENU_PREFETCH = /^(?:status 404|resource failed): \S+\/menu\d/
  */
 const test = base
 	.extend<{ allowedPageErrors: RegExp[] }>({
-		allowedPageErrors: async (_fixtures, use) => {
+		// oxlint-disable-next-line no-empty-pattern -- e2e sets up the fixtures this pattern names, and this one needs none
+		allowedPageErrors: async ({}, use) => {
 			await use([PLACEHOLDER_MENU_PREFETCH]);
 		},
 	})
