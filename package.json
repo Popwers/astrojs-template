@@ -19,6 +19,7 @@
     "@astrojs/node": "^11.1.14",
     "@astrojs/react": "^7.1.9",
     "@sentry/astro": "^11.21.0",
+    "@sentry/bun": "^11.21.0",
     "@strapi/blocks-react-renderer": "^1.0.2",
     "astro": "^7.4.13",
     "cn": "^0.5.2",
