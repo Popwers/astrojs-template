@@ -28,18 +28,24 @@ const test = base
 		},
 	})
 	.extend<{ turnstileStandIn: undefined }>({
-		turnstileStandIn: async ({ browser }, use) => {
-			await browser.route(TURNSTILE_API_URL, async (route) => {
-				await route.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STAND_IN_SCRIPT });
-			});
-			await use(undefined);
-		},
+		turnstileStandIn: [
+			async ({ browser }, use) => {
+				await browser.route(TURNSTILE_API_URL, async (route) => {
+					await route.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STAND_IN_SCRIPT });
+				});
+				await use(undefined);
+			},
+			{ auto: true },
+		],
 	})
 	.extend<{ pageErrorGuard: undefined }>({
-		pageErrorGuard: async ({ browser, allowedPageErrors }, use) => {
-			await use(undefined);
-			await expectNoPageErrors(browser, allowedPageErrors);
-		},
+		pageErrorGuard: [
+			async ({ browser, allowedPageErrors }, use) => {
+				await use(undefined);
+				await expectNoPageErrors(browser, allowedPageErrors);
+			},
+			{ auto: true },
+		],
 	});
 
 /** Fails when the current page recorded an error that no `allowed` pattern matches. */
