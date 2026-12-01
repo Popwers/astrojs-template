@@ -100,6 +100,7 @@ Copy `.env.example` to `.env`. The schema is in `astro.config.mjs` (`envField`).
 | `TURNSTILE_SITE_KEY` | Turnstile widget site key (runtime) |
 | `TURNSTILE_SECRET_KEY` | Turnstile siteverify secret (runtime) |
 | `TRUST_PROXY` | Where the visitor address comes from (`cloudflare` in the Docker image, `none` otherwise). It feeds the rate limits, Turnstile and the `X-Forwarded-For` the server sends to Strapi on auth calls |
+| `PUBLIC_SENTRY_DSN` | Sentry DSN at build time, empty keeps Sentry off (optional) |
 | `SENTRY_AUTH_TOKEN` | Sentry (optional) |
 | `SENTRY_RELEASE` | Sentry release name (optional) |
 | `SENTRY_TRACES_SAMPLE_RATE` | Sentry traces rate at build time, default `0.1` (optional) |
@@ -131,7 +132,7 @@ Copy `.env.example` to `.env`. The schema is in `astro.config.mjs` (`envField`).
 
 ```bash
 docker build -t astro-app .
-docker run -p 4321:4321 astro-app
+docker run -p 4321:4321 --env-file .env astro-app
 ```
 
 ## SEO
@@ -150,4 +151,4 @@ Add a shared component: `src/components/site/global/`. `.astro` for server, `.ts
 
 ## Lint
 
-Vendored anti-slop lives in `tools/oxlint/anti-slop/`. `@shadcn/lint` loads when `node_modules/@shadcn/lint` exists. After UI edits, `make check` and fix `shadcn/*` errors. Class merges go through `cn` (`src/lib/utils.ts` re-exports `export { cn } from 'cn'`).
+Vendored anti-slop lives in `tools/oxlint/anti-slop/`. `@shadcn/lint` loads when `node_modules/@shadcn/lint` exists. After UI edits, `make check` and fix `shadcn/*` errors. Class merges go through `cn` (`src/lib/utils.ts` re-exports `export { cn } from 'cn'`). Comments are linted by the vendored `tools/oxlint/no-comments` (English only, no commented-out code, no caller lists, suppressions name a reason): `make check` fails on a violation.
