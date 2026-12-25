@@ -54,7 +54,7 @@
     "e2e": "^0.26.1",
     "heic2any": "^0.0.4",
     "react-doctor": "^0.9.23",
-    "sass": "^1.108.2",
+    "sass": "^2.3.0",
     "schema-dts": "^2.1.0",
     "semantic-release": "^25.0.9",
     "tailwindcss": "^4.3.5",
