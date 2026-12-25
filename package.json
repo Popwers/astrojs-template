@@ -23,7 +23,7 @@
     "@strapi/blocks-react-renderer": "^1.0.2",
     "astro": "^7.5.3",
     "cn": "^0.5.2",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6"
