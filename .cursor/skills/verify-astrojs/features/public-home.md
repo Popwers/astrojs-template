@@ -8,13 +8,13 @@ Public home is the prerendered welcome page at `/`. A visitor sees the Astro her
 - `home-identity` shows the hero heading `Welcome to Astro` (the `h1` wraps `Astro` in a `text-gradient` span; the contiguous string in the HTML is the instructions paragraph under it).
 - `home-nav` shows `Accueil` linking to `/`.
 - `home-footer-legal` shows `Mentions légales` and `Politique de confidentialité`.
-- `home-cookie-markup` includes `#cookie-banner`, `#accept-all-cookies`, `#customize-cookies`, and the `#cookie-modal` layer.
+- `home-cookie-markup` includes `#cookie-banner`, `#accept-all-cookies`, `#customize-cookies`, and the `<dialog id="cookie-modal">` modal.
 - `home-404` serves a missing path with heading `Page non trouvée`.
 
 ## How to get to it (user POV)
 
 - Open `http://127.0.0.1:4331/` in a browser.
-- Follow `Retour à l'accueil` from `/login` or `/lost-password`.
+- Follow `Retour à l'accueil` from `/login`, `/register`, `/register/mail-confirmation`, `/lost-password`, or `/lost-password/wait-mail`.
 - Follow `Retourner à l'accueil` from a 404 page.
 - Open a path that has no page (404).
 
@@ -30,7 +30,7 @@ Preconditions:
 - **See cookie markup.** The same HTML contains `id="cookie-banner"`, `id="accept-all-cookies"`, `id="customize-cookies"`, and `id="cookie-modal"` (grep the `--body` file for the last two; `http` prints only its fixed markers). The banner uses `.cookie-layer { opacity: 0 }` until client JS adds `is-visible`, 4 seconds after load and only when no consent is stored; HTTP proof is the markup, not visibility.
 - **Missing route.** Run `control-astrojs http GET /this-page-does-not-exist-verify`. Status is `404`. The body contains `Page non trouvée` and `Retourner à l'accueil`.
 - **Painted frame.** Run `control-astrojs screenshot --path .cursor/skills/verify-astrojs/proof/public-home/home.png --url /`. The PNG shows `Welcome to Astro`. On a host where headless Chrome cannot paint at all (no PNG even for a `data:` URL), report the frame unreachable with that prerequisite; the committed `home.png` stays, a failed shot never removes it.
-- **Scripted recipe.** Run `control-astrojs drive public-home`. It writes `proof/public-home/` (`home.html`, `home.headers`, `not-found.html`, `doctor.txt`, `manifest.json`, and `home.png` when Chrome exists).
+- **Scripted recipe.** Run `control-astrojs drive public-home`. It writes `proof/public-home/` (`home.html`, `home.headers`, `home.meta.txt`, `not-found.html`, `not-found.headers`, `not-found.meta.txt`, `doctor.txt`, `manifest.json`, and `home.png` when Chrome exists).
 
 ## Gotchas
 
