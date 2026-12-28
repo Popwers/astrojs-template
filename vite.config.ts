@@ -90,6 +90,8 @@ export default defineConfig({
 		sortTailwindcss: true,
 		sortPackageJson: true,
 		ignorePatterns: [
+			// oxfmt formats Astro markup as JSX and ignores htmlWhitespaceSensitivity, which adds visible spaces around inline links.
+			'**/*.astro',
 			'**/cache',
 			'**/caches',
 			'**/log',
