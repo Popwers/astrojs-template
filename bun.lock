@@ -22,8 +22,8 @@
         "@astrojs/check": "^0.9.12",
         "@astrojs/sitemap": "^3.7.8",
         "@e2e-dev/web": "^0.17.2",
-        "@fontsource-variable/montserrat": "^5.3.1",
-        "@fontsource-variable/raleway": "^5.3.1",
+        "@fontsource-variable/montserrat": "^6.0.1",
+        "@fontsource-variable/raleway": "^6.0.1",
         "@playform/compress": "^0.2.6",
         "@semantic-release/changelog": "^7.0.0",
         "@semantic-release/git": "^11.0.1",
@@ -402,9 +402,9 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@fontsource-variable/montserrat": ["@fontsource-variable/montserrat@5.3.1", "", {}, "sha512-KlgXE1upHkZ4oVuzjI1RgIvHweICnltgti0Z5UA+Yq9bUuHb/1KL9NSeQlqNWLFNmvyfoeffak00DBmW1XfQRg=="],
+    "@fontsource-variable/montserrat": ["@fontsource-variable/montserrat@6.0.1", "", {}, "sha512-akmhBsOKtCCDymafie5TD0MbdAFcZme6MmHVOoOcYZmZX3T3md3hK7ZMoRsN27oY0I92//jSk8a/179yP99cNw=="],
 
-    "@fontsource-variable/raleway": ["@fontsource-variable/raleway@5.3.1", "", {}, "sha512-TGHi5mqPBSOYs4SwDNbrcwxbDRiLAx2EJSLKtSQKYCcClB+MLKIDWm7SIpurYlxOCB1cJnfTxlDx5JQblqIh8A=="],
+    "@fontsource-variable/raleway": ["@fontsource-variable/raleway@6.0.1", "", {}, "sha512-lo3Gk2+HEXEHw7cPa8OdTIjer7MrM3mUrHifW4BFTvXH/UA8ax3Hfhu+4pgGuCqpBK7ACCQLBahKRA/GULqXjQ=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
