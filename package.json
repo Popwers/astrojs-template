@@ -17,13 +17,13 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.2.3",
-    "@astrojs/react": "^7.1.11",
+    "@astrojs/react": "^7.1.13",
     "@sentry/astro": "^11.30.0",
     "@sentry/bun": "^11.30.0",
     "@strapi/blocks-react-renderer": "^1.0.2",
-    "astro": "^7.5.5",
+    "astro": "^7.5.8",
     "cn": "^0.5.2",
-    "motion": "^15.0.4",
+    "motion": "^15.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6"
@@ -68,13 +68,13 @@
     "baseline-browser-mapping": "^2.11.46",
     "yaml": "^2.9.1",
     "esbuild": "^0.28.2",
-    "astro": "^7.5.5",
+    "astro": "^7.5.8",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
     "sharp": "^0.35.6",
     "svgo": "^4.1.0",
     "deepmerge-ts": "^8.0.2",
     "tar": "^7.5.23",
-    "glob": "^14.0.6",
+    "glob": "^14.0.9",
     "minimatch": "^11.0.31"
   },
   "trustedDependencies": [
